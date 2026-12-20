@@ -2,7 +2,7 @@
 
 **Use different LLMs as one team, over one memory you control.**
 
-Minha IA Expert is a local-first desktop platform for running AI agents powered by different providers — Claude Code, Codex, Gemini/Antigravity and others — while sharing the same permitted context and memory across all of them.
+Minha IA Expert is a local-first desktop platform for running AI agents powered by different providers (Claude Code, Codex, Gemini/Antigravity and others) while sharing the same permitted context and memory across all of them.
 
 Today, each coding agent keeps its own isolated context. Switching models means losing decisions, project knowledge and history. Minha IA Expert treats memory as user-owned infrastructure: agents are created per subject, each with its own scope and permissions, and every permitted agent reads from the same ai-memory layer instead of starting from zero.
 
@@ -54,12 +54,11 @@ Design decisions worth noting:
 
 In daily use by its maintainer to orchestrate work and personal agents, evolved in staged, tested increments with automated suites for policy, security, synchronization, authorization UI and installer, including clean-machine install and in-place upgrade tests preserving user data byte for byte.
 
-The installable Windows product is being prepared for launch under the MIT license. This repository is the public showcase and architecture record; it does not contain user data, credentials or employer code.
+The installable Windows product is being prepared for launch under the MIT license. This repository is the public architecture record; it does not contain user data, credentials or employer code.
 
 ## Maintainer
 
-Felipe de Oliveira — data/software engineer in Curitiba, Brazil, working with Python, Apache Airflow and applied AI in production. Built because different LLMs should work as one team over one memory the user controls, instead of several isolated chats.
-
+Felipe de Oliveira, data/software engineer in Curitiba, Brazil, working with Python, Apache Airflow and applied AI in production. The motivation is simple: different LLMs should work as one team over one memory the user controls, instead of several isolated chats.
 
 ---
 
@@ -67,7 +66,7 @@ Felipe de Oliveira — data/software engineer in Curitiba, Brazil, working with 
 
 **Use diferentes LLMs como um time só, sobre uma memória que você controla.**
 
-O Minha IA Expert é uma plataforma local para rodar agentes de IA de provedores diferentes — Claude Code, Codex, Gemini/Antigravity e outros — compartilhando o mesmo contexto e a mesma memória permitida entre todos eles.
+O Minha IA Expert é uma plataforma local para rodar agentes de IA de provedores diferentes (Claude Code, Codex, Gemini/Antigravity e outros), compartilhando o mesmo contexto e a mesma memória permitida entre todos eles.
 
 Hoje cada agente de código guarda seu próprio contexto isolado. Trocar de modelo significa perder decisões, conhecimento do projeto e histórico. O Minha IA Expert trata a memória como infraestrutura do usuário: agentes são criados por assunto, cada um com seu escopo e suas permissões, e todo agente permitido lê da mesma camada de ai-memory em vez de começar do zero.
 
@@ -100,8 +99,8 @@ Hoje cada agente de código guarda seu próprio contexto isolado. Trocar de mode
 
 Em uso diário do mantenedor para orquestrar agentes de trabalho e pessoais, evoluído em etapas testadas, com suítes automatizadas de política, segurança, sincronia, tela de autorizações e instalador, incluindo instalação em máquina limpa e atualização por cima preservando os dados do usuário byte a byte.
 
-O produto instalável para Windows está sendo preparado para lançamento sob licença MIT. Este repositório é a vitrine pública e o registro de arquitetura; não contém dado de usuário, credencial nem código de empresa.
+O produto instalável para Windows está sendo preparado para lançamento sob licença MIT. Este repositório é o registro público de arquitetura; não contém dado de usuário, credencial nem código de empresa.
 
 ## Mantenedor
 
-Felipe de Oliveira — engenheiro de dados e software em Curitiba, Brasil, trabalhando com Python, Apache Airflow e IA aplicada em produção. Construído porque diferentes LLMs deveriam trabalhar como um time só sobre uma memória que o usuário controla, em vez de várias conversas isoladas.
+Felipe de Oliveira, engenheiro de dados e software em Curitiba, Brasil, trabalhando com Python, Apache Airflow e IA aplicada em produção. A motivação é simples: diferentes LLMs deveriam trabalhar como um time só sobre uma memória que o usuário controla, em vez de várias conversas isoladas.
