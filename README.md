@@ -59,3 +59,49 @@ The installable Windows product is being prepared for launch under the MIT licen
 ## Maintainer
 
 Felipe de Oliveira — data/software engineer in Curitiba, Brazil, working with Python, Apache Airflow and applied AI in production. Built because different LLMs should work as one team over one memory the user controls, instead of several isolated chats.
+
+
+---
+
+# Minha IA Expert (Português)
+
+**Use diferentes LLMs como um time só, sobre uma memória que você controla.**
+
+O Minha IA Expert é uma plataforma local para rodar agentes de IA de provedores diferentes — Claude Code, Codex, Gemini/Antigravity e outros — compartilhando o mesmo contexto e a mesma memória permitida entre todos eles.
+
+Hoje cada agente de código guarda seu próprio contexto isolado. Trocar de modelo significa perder decisões, conhecimento do projeto e histórico. O Minha IA Expert trata a memória como infraestrutura do usuário: agentes são criados por assunto, cada um com seu escopo e suas permissões, e todo agente permitido lê da mesma camada de ai-memory em vez de começar do zero.
+
+## A ideia central
+
+- **Uma memória, várias LLMs.** Contexto, decisões e conhecimento vivem fora de qualquer modelo específico, numa camada local de ai-memory (markdown + SQLite FTS5) exposta aos agentes via MCP.
+- **Permissão antes de compartilhar.** Escopo pessoal e de trabalho nunca se misturam. Cada agente tem escopo explícito; leitura primeiro, escrita só com aprovação do usuário, e toda memória carrega proveniência (origem, confiança e validade).
+- **O usuário é o master.** Uma política determinística de autorização decide o que os agentes podem pedir uns aos outros, o que precisa de clique e o que é proibido. A política é editável na tela, com prévia do efeito, histórico e desfazer.
+- **Terminais reais, agentes reais.** Cada agente roda no seu terminal CLI de verdade, com credencial própria. Nenhuma credencial é copiada entre agentes.
+
+## O que já está construído
+
+- Orquestração de agentes com grupos, comando, modelo e escopo por agente
+- Ai-memory compartilhada: memória tipada (fato, procedimento, decisão), validade por frontmatter, captura episódica pendente de aprovação, sugestões de consolidação offline e briefing de abertura por agente
+- Busca medida: FTS5 com reranking determinístico, filtros de escopo, tipo, validade e confiança antes do ranking, recall@1 de 85% e recall@5 de 87% em avaliação sintética, zero vazamento entre escopos nos testes de isolamento
+- Fila durável de mensagens (SQLite) com claim, lease e idempotência, fan-in, handoffs tipados e lista única "Esperando você" para aprovações
+- Ponte multiagente: o orquestrador dispara agentes filhos por papel entre provedores, com worktree isolado, contenção AppContainer do Windows e revisão do worktree no VS Code
+- Segurança: renderer Electron em sandbox, funções nomeadas no preload, validação de remetente e formato nos canais IPC, navegação e permissões negadas por padrão, varredura de segredo do produto empacotado com controles positivos
+- Cofre de credenciais com DPAPI do Windows, credencial por agente e redação em logs
+- Medição de custo e consumo por agente e provedor, custo por tarefa bem-feita, sinais de roteamento e provas golden
+- Instalador Windows com primeiro uso guiado, versões registradas com SHA-256 publicado e aviso de versão nova que nunca baixa nem instala sozinho
+
+## Decisões de arquitetura
+
+- **Sem banco vetorial por enquanto.** Para um acervo local de termos técnicos, comandos e decisões, markdown + FTS5 com busca medida é auditável e rápido. Um ADR registra os números que justificariam uma camada híbrida de embeddings locais depois.
+- **Código decide, modelo executa.** Autorização, limites de roteamento e escopo de memória são código determinístico, não instrução em prompt que o modelo consegue contornar conversando.
+- **Limites honestos.** DPAPI no mesmo usuário do Windows é defesa em profundidade, não isolamento forte entre agentes; o produto declara isso. Testes que dependem de dado real do usuário são isolados com fixtures para as suítes ficarem verdes numa máquina de verdade.
+
+## Estado
+
+Em uso diário do mantenedor para orquestrar agentes de trabalho e pessoais, evoluído em etapas testadas, com suítes automatizadas de política, segurança, sincronia, tela de autorizações e instalador, incluindo instalação em máquina limpa e atualização por cima preservando os dados do usuário byte a byte.
+
+O produto instalável para Windows está sendo preparado para lançamento sob licença MIT. Este repositório é a vitrine pública e o registro de arquitetura; não contém dado de usuário, credencial nem código de empresa.
+
+## Mantenedor
+
+Felipe de Oliveira — engenheiro de dados e software em Curitiba, Brasil, trabalhando com Python, Apache Airflow e IA aplicada em produção. Construído porque diferentes LLMs deveriam trabalhar como um time só sobre uma memória que o usuário controla, em vez de várias conversas isoladas.
